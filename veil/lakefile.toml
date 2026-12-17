@@ -1,0 +1,7 @@
+# Veil (Apache-2.0, https://github.com/verse-lab/veil) at the commit that moved it to Lean 4.36.0.
+name = "godot_lean_veil"
+
+[[require]]
+name = "veil"
+git = "https://github.com/verse-lab/veil"
+rev = "d618dab314bf67d96f78e1ef226e9b2eb45f9080"

@@ -1,0 +1,7 @@
+; A tiny Godot 4 project holding the GDScript the proofs are about. Open it in the editor, or run
+; godot --headless --path godot -s res://cosim.gd   (see ../check.sh)
+config_version=5
+
+[application]
+config/name="godot-lean"
+config/features=PackedStringArray("4.7")

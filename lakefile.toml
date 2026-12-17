@@ -1,0 +1,9 @@
+name = "godot_lean"
+defaultTargets = ["GdLib", "Controller"]
+
+[[lean_lib]]
+name = "GdLib"
+
+[[lean_lib]]
+name = "Controller"
+globs = ["Controller.+"]
