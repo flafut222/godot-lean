@@ -138,6 +138,12 @@ back to the same state, an inventory or currency that can't duplicate or go nega
 
 - **gd2lean for node code**, so the boss model is extracted instead of written by hand. That needs the node's
   interface to the scene (what it reads and writes each tick) made explicit, and loops over fixed ranges.
+- **No hand-written models at all (gd2veil).** Today the boss model in Veil is written by hand. Step one moves the
+  boss's and rider's decisions into self-contained classes the nodes feed, so gd2lean extracts them. Step two is a
+  generator that reads thin node scripts and the scene and writes the Veil wiring itself: one action per node tick,
+  geometry as free inputs, clip lengths from the model files. Only the properties stay hand-written. What it unlocks:
+  every change to boss or player logic is re-proved with no model to update, a model can't drift from the code, and
+  any new creature or mount gets the same proofs by following one convention.
 - **Floats.** Today a proof is about exact arithmetic and the co-simulation measures the gap. Next would be
   bounding the rounding with interval arithmetic in the proof itself.
 - **Certificates from the engine.** godot-truth writes per-clip numbers at import (lowest foot per key, fastest
