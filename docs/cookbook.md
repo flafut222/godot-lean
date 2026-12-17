@@ -144,6 +144,13 @@ back to the same state, an inventory or currency that can't duplicate or go nega
   geometry as free inputs, clip lengths from the model files. Only the properties stay hand-written. What it unlocks:
   every change to boss or player logic is re-proved with no model to update, a model can't drift from the code, and
   any new creature or mount gets the same proofs by following one convention.
+- **A checked translation.** Today we trust gd2lean. Next is a small model of the GDScript subset inside Lean (its
+  syntax and what each statement does), a parser that turns a script into that syntax and prints it back byte for
+  byte, and, for every method gd2lean writes, a theorem that the generated function equals running the parsed script,
+  closed by `rfl` or `simp`. Lean then checks every translation on every run. What it unlocks: the code we trust
+  shrinks from a 333-line Python script to about 100 to 150 lines of Lean that say what GDScript means, and a bug in
+  gd2lean fails the build instead of proving the wrong thing. What stays tested, not proved: that Godot's own VM runs
+  GDScript the way that model says, and floats.
 - **Floats.** Today a proof is about exact arithmetic and the co-simulation measures the gap. Next would be
   bounding the rounding with interval arithmetic in the proof itself.
 - **Certificates from the engine.** godot-truth writes per-clip numbers at import (lowest foot per key, fastest

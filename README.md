@@ -94,7 +94,8 @@ the proof recipes, and AGENTS.md has the subset and the tactics.
 - gd2lean reads a subset of GDScript: no loops, arrays, dictionaries, signals, nodes or `await`. It has been run on
   one class, the controller here.
 - Nothing proves gd2lean's translation correct. It is a 333-line script we trust, which is why it keeps the
-  generated code close to the source, statement for statement.
+  generated code close to the source, statement for statement. The plan to check it in Lean is in the cookbook's
+  last section.
 - Square roots (`length`, `normalized`, `move_toward`) are opaque, so proofs hold for any implementation of them,
   and anything that needs their values (horizontal speed ≤ sprint speed, for one) isn't proved yet. Of the 9 checks
   in `_check_invariants`, 5 are proved (the timers, vertical speed, finite velocity). Of the other 4, horizontal
